@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormdaKal | Öğrenciler ve Genç Sporcular için Spor Sağlık Portalı</title>
+<meta name="description" content="Beden Eğitimi ve Spor Öğretmenliği projesi: BKİ, nabız ve su hesaplayıcıları, antrenman planları, sayaç ve mini test.">
+<style>
+:root{--bg:#0b1324;--bg2:#1c2230;--card:#141c2e;--line:#2a3550;--tx:#eef2fb;--mu:#98a4bf;--ac:#ff6a2b;--ac2:#35e0c0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2) 60%,#12161f);background-attachment:fixed;color:var(--tx);line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+.w{max-width:1080px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:9;background:rgba(11,19,36,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{font-weight:900;font-size:1.3rem;letter-spacing:-.5px}.logo b{color:var(--ac)}
+nav ul{display:flex;gap:22px;list-style:none}
+nav ul a{color:var(--mu);font-weight:600;font-size:.95rem}nav ul a:hover{color:var(--tx)}
+#mb{display:none;background:none;border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:6px 12px;font-size:1.1rem}
+.hero{padding:80px 0 60px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.02;font-weight:900;letter-spacing:-2px}
+h1 span{color:var(--ac)}
+.hero p{color:var(--mu);margin:18px 0 28px;max-width:46ch;font-size:1.1rem}
+.btn{display:inline-block;background:var(--ac);color:#fff;font-weight:800;padding:13px 26px;border-radius:10px;border:0;cursor:pointer;font-size:1rem;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.o{background:none;border:2px solid var(--line);margin-left:8px}
+.pulse{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.pulse i{position:absolute;inset:0;border:3px solid var(--ac);border-radius:50%;animation:p 2.4s infinite;opacity:0}
+.pulse i:nth-child(2){animation-delay:.8s;border-color:var(--ac2)}.pulse i:nth-child(3){animation-delay:1.6s}
+@keyframes p{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1);opacity:0}}
+.pulse div{text-align:center;z-index:1}.pulse strong{font-size:4.4rem;font-weight:900;line-height:1;display:block}
+.pulse small{color:var(--mu)}
+section{padding:56px 0}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);letter-spacing:-1px;margin-bottom:8px}
+.sub{color:var(--mu);margin-bottom:28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin-bottom:12px;font-size:1.15rem}
+label{display:block;font-size:.85rem;color:var(--mu);margin:10px 0 4px}
+input,select{width:100%;background:#0b1324;border:1px solid var(--line);color:var(--tx);padding:11px;border-radius:9px;font-size:1rem}
+.res{margin-top:14px;padding:12px;border-radius:10px;background:rgba(53,224,192,.1);border-left:4px solid var(--ac2);min-height:48px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:var(--card);color:var(--mu);border:1px solid var(--line);padding:10px 18px;border-radius:30px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.plan{display:none}.plan.on{display:grid}
+.plan .card b{color:var(--ac2);display:block;font-size:.85rem;margin-bottom:6px}
+.timer{text-align:center}
+#tm{font-size:4rem;font-weight:900;font-variant-numeric:tabular-nums;margin:6px 0}
+#ph{color:var(--ac2);font-weight:700;min-height:1.6em}
+.q{margin-bottom:16px}.q p{font-weight:700;margin-bottom:8px}
+.q button{display:block;width:100%;text-align:left;background:#0b1324;color:var(--tx);border:1px solid var(--line);padding:11px 14px;border-radius:9px;margin-bottom:6px;cursor:pointer;font-size:.95rem}
+.q button.ok{background:rgba(53,224,192,.2);border-color:var(--ac2)}.q button.no{background:rgba(255,106,43,.2);border-color:var(--ac)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mu);text-align:center;font-size:.9rem;margin-top:30px}
+@media(max-width:760px){
+.hero{grid-template-columns:1fr;padding-top:40px}.pulse{max-width:260px;margin:auto}
+#mb{display:block}nav ul{display:none;position:absolute;top:62px;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px 20px;border-bottom:1px solid var(--line)}
+nav ul.open{display:flex}}
+@media(prefers-reduced-motion:reduce){.pulse i{animation:none;opacity:.3}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><nav>
+<a class="logo" href="#top">Forma<b>Kal</b></a>
+<button id="mb" aria-label="Menü">☰</button>
+<ul id="menu"><li><a href="#hesap">Hesaplayıcılar</a></li><li><a href="#plan">Antrenman</a></li><li><a href="#sayac">Sayaç</a></li><li><a href="#bilgi">İpuçları</a></li><li><a href="#test">Mini Test</a></li></ul>
+</nav></div></header>
+
+<main id="top">
+<div class="w hero">
+<div>
+<h1>Hareket et, <span>güçlen</span>, gelişimini ölç.</h1>
+<p>Öğrenciler ve genç sporcular için hazırlanan interaktif portal: kendi değerlerini hesapla, antrenman planını seç, doğru bilgiyle formda kal.</p>
+<a class="btn" href="#hesap">Hesaplamaya başla</a><a class="btn o" href="#plan">Planlara bak</a>
+</div>
+<div class="pulse" aria-hidden="true"><i></i><i></i><i></i><div><strong id="bpm">72</strong><small>atım / dakika</small></div></div>
+</div>
+
+<section id="hesap"><div class="w">
+<h2>Hesaplayıcılar</h2><p class="sub">Değerlerini gir, sonuçlar anında görünsün. Sonuçlar genel bilgi amaçlıdır; sağlık sorunlarında uzmana danış.</p>
+<div class="grid">
+<div class="card"><h3>Beden Kitle İndeksi</h3>
+<label for="k1">Boy (cm)</label><input id="k1" type="number" min="100" max="230" placeholder="175">
+<label for="k2">Kilo (kg)</label><input id="k2" type="number" min="30" max="200" placeholder="68">
+<button class="btn" style="margin-top:12px" onclick="bki()">Hesapla</button><div class="res" id="r1">Sonuç burada görünecek.</div></div>
+<div class="card"><h3>Nabız Bölgeleri</h3>
+<label for="y1">Yaşın</label><input id="y1" type="number" min="8" max="80" placeholder="20">
+<label for="y2">Dinlenme nabzın (isteğe bağlı)</label><input id="y2" type="number" min="35" max="120" placeholder="65">
+<button class="btn" style="margin-top:12px" onclick="nabiz()">Hesapla</button><div class="res" id="r2">Sonuç burada görünecek.</div></div>
+<div class="card"><h3>Günlük Su İhtiyacı</h3>
+<label for="s1">Kilo (kg)</label><input id="s1" type="number" min="30" max="200" placeholder="68">
+<label for="s2">Antrenman süresi</label><select id="s2"><option value="0">Antrenman yok</option><option value="400">30-60 dk</option><option value="800">60-120 dk</option><option value="1200">2 saatten fazla</option></select>
+<button class="btn" style="margin-top:12px" onclick="su()">Hesapla</button><div class="res" id="r3">Sonuç burada görünecek.</div></div>
+</div></div></section>
+
+<section id="plan"><div class="w">
+<h2>Antrenman planları</h2><p class="sub">Hedefini seç, haftalık akışı gör.</p>
+<div class="tabs" id="tabs"><button class="on" data-t="0">Başlangıç</button><button data-t="1">Dayanıklılık</button><button data-t="2">Kuvvet</button></div>
+<div class="grid plan on"><div class="card"><b>Pazartesi</b>20 dk tempolu yürüyüş + esneme</div><div class="card"><b>Çarşamba</b>Vücut ağırlığı: 3x10 squat, 3x8 şınav</div><div class="card"><b>Cuma</b>25 dk hafif tempolu koşu veya bisiklet</div><div class="card"><b>Hafta sonu</b>Takım oyunu veya yüzme</div></div>
+<div class="grid plan"><div class="card"><b>Pazartesi</b>30 dk sürekli koşu (konuşabilecek tempoda)</div><div class="card"><b>Salı</b>6x1 dk hızlı, 2 dk yavaş interval</div><div class="card"><b>Perşembe</b>Çapraz antrenman: bisiklet veya yüzme</div><div class="card"><b>Cumartesi</b>45-60 dk uzun yavaş koşu</div></div>
+<div class="grid plan"><div class="card"><b>Pazartesi</b>Üst vücut: şınav, barfiks, dips</div><div class="card"><b>Çarşamba</b>Alt vücut: squat, hamle, köprü</div><div class="card"><b>Cuma</b>Core: plank, mekik, sırt kaldırma</div><div class="card"><b>Dinlenme</b>Aktif toparlanma: yürüyüş ve mobilite</div></div>
+</div></section>
+
+<section id="sayac"><div class="w"><div class="card timer">
+<h2>Interval sayacı</h2><p class="sub" style="margin:0 auto 10px">20 sn çalış, 10 sn dinlen. 8 tur tamamla.</p>
+<div id="tm">00:20</div><div id="ph">Hazır mısın?</div>
+<button class="btn" id="go" style="margin-top:12px">Başlat</button></div></div></section>
+
+<section id="bilgi"><div class="w">
+<h2>Bilmen gerekenler</h2><p class="sub">Kısa ve uygulanabilir ipuçları.</p>
+<div class="grid">
+<div class="card"><h3>Isınma</h3><p>Antrenmandan önce 8-10 dakika dinamik hareket yap. Kasları hazırlar, sakatlık riskini azaltır.</p></div>
+<div class="card"><h3>Beslenme</h3><p>Antrenmandan 2-3 saat önce karbonhidrat ve protein dengeli bir öğün ye. Sonrasında protein ile toparlan.</p></div>
+<div class="card"><h3>Uyku</h3><p>Gelişim dinlenirken olur. Genç sporcular için hedef 8-10 saat düzenli uyku.</p></div>
+<div class="card"><h3>Duruş</h3><p>Ders çalışırken her saat başı kalk, omuzlarını aç, 2 dakika esne.</p></div>
+</div></div></section>
+
+<section id="test"><div class="w"><h2>Mini test</h2><p class="sub">Bilgini dene. Cevaba dokun.</p>
+<div class="card" id="quiz"></div><p id="sc" style="margin-top:14px;font-weight:700"></p></div></section>
+</main>
+<footer><div class="w">Beden Eğitimi ve Spor Öğretmenliği · Üniversite projesi · Bu sitedeki bilgiler tıbbi tavsiye yerine geçmez.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+$('mb').onclick=()=>$('menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>$('menu').classList.remove('open'));
+function bki(){const h=$('k1').value/100,k=+$('k2').value;if(!h||!k){$('r1').textContent='Boy ve kiloyu gir.';return}
+const b=k/(h*h),d=b<18.5?'Zayıf':b<25?'Normal':b<30?'Fazla kilolu':'Obez';
+$('r1').innerHTML='BKİ: <b>'+b.toFixed(1)+'</b> ('+d+')<br><small>Genç sporcularda kas kütlesi sonucu yanıltabilir.</small>'}
+function nabiz(){const y=+$('y1').value,r=+$('y2').value;if(!y){$('r2').textContent='Yaşını gir.';return}
+const m=220-y,z=(a,b)=>r?Math.round(r+(m-r)*a)+'-'+Math.round(r+(m-r)*b):Math.round(m*a)+'-'+Math.round(m*b);
+$('r2').innerHTML='Maksimum nabız: <b>'+m+'</b><br>Hafif: '+z(.5,.6)+'<br>Aerobik: '+z(.6,.75)+'<br>Yoğun: '+z(.75,.9)}
+function su(){const k=+$('s1').value;if(!k){$('r3').textContent='Kilonu gir.';return}
+const l=(k*33+ +$('s2').value)/1000;$('r3').innerHTML='Günlük yaklaşık <b>'+l.toFixed(1)+' litre</b> (~'+Math.round(l*4)+' bardak)'}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+document.querySelectorAll('.plan').forEach((p,i)=>p.classList.toggle('on',i==b.dataset.t))});
+let iv=null,t,work,rd;
+const fm=s=>'00:'+String(s).padStart(2,'0');
+$('go').onclick=()=>{if(iv){clearInterval(iv);iv=null;$('go').textContent='Başlat';$('ph').textContent='Durduruldu';return}
+t=20;work=true;rd=1;$('go').textContent='Durdur';$('tm').textContent=fm(t);$('ph').textContent='Çalış! Tur 1/8';
+iv=setInterval(()=>{t--;if(t<0){if(work){work=false;t=10}else{rd++;if(rd>8){clearInterval(iv);iv=null;$('go').textContent='Tekrar başlat';$('ph').textContent='Tebrikler, bitti!';$('tm').textContent='00:00';return}work=true;t=20}}
+$('tm').textContent=fm(t);$('ph').textContent=(work?'Çalış!':'Dinlen')+' Tur '+rd+'/8'},1000)};
+const Q=[['Antrenman öncesi en doğru ısınma hangisi?',['Uzun statik esneme','Dinamik hareketler','Hiç ısınmamak'],1],
+['Maksimum nabız için yaygın formül hangisi?',['220 - yaş','180 + yaş','100 - yaş'],0],
+['Gençler için önerilen uyku süresi nedir?',['4-5 saat','6 saat','8-10 saat'],2],
+['Terleme sonrası ilk tercih ne olmalı?',['Su','Gazlı içecek','Kahve'],0]];
+let pts=0,ans=0;
+$('quiz').innerHTML=Q.map((q,i)=>'<div class="q"><p>'+(i+1)+'. '+q[0]+'</p>'+q[1].map((o,j)=>'<button data-q="'+i+'" data-o="'+j+'">'+o+'</button>').join('')+'</div>').join('');
+$('quiz').onclick=e=>{const b=e.target.closest('button');if(!b||b.parentNode.dataset.d)return;
+const i=+b.dataset.q,o=+b.dataset.o,ok=Q[i][2]===o;b.parentNode.dataset.d=1;b.classList.add(ok?'ok':'no');
+if(!ok)b.parentNode.querySelectorAll('button')[Q[i][2]].classList.add('ok');
+ok&&pts++;ans++;$('sc').textContent=ans<Q.length?'Doğru: '+pts:'Sonuç: '+pts+'/'+Q.length+(pts==Q.length?' Mükemmel!':' İyi gidiyorsun, tekrar dene.')};
+setInterval(()=>{$('bpm').textContent=70+Math.floor(Math.random()*6)},1500);
+</script>
+</body>
+</html>
